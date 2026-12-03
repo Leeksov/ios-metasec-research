@@ -12,7 +12,7 @@ Snapshot of the metasec/mssdk reversing across the ByteDance iOS family (Dreamin
 | **Control-plane / network** | ✅ mapped | seed(1h)/task(12h)/settings(2h) pull; hosts `i.isnssdk.com`/`mon.byteoversea.com`; `/ms/dyn/check`. [05](05-control-plane-signing.md) |
 | **Request signing** | ✅ reproduced | X-Gorgon/X-Khronos/X-SS-STUB, runnable `tools/signing/xgorgon.py`, validated vs device + prod-accepted. [08](08-request-signing.md) |
 | **Cache `.msfs_`** | ✅ decrypted off-device | AES-256-ECB, key=MD5hex(name). `tools/cache/msfs_decrypt.py`. [07](07-cache-format.md) |
-| **Cache `.mss_`/`.msp_`/`.msf3_`** | ◑ mechanism mapped, not cracked | additive stream + AEAD, key=raw MD5(scheme); keystream generator `sub_105F1F4A8` not reimplemented. [07](07-cache-format.md) |
+| **Cache `.mss_`/`.msp_`/`.msf3_`** | ✅ cipher solved (XXTEA) · ◑ samples anomalous | XXTEA decrypt, key=raw MD5(name), length-word authenticator; `tools/cache/mss_xxtea.py` round-trips synthetic through the real reader. Captured blobs (not ÷4) carry unparsed outer framing → NULL on this reader. [07](07-cache-format.md) |
 | **Hypic `/ri/report` key** | ✅ extracted | RSA-2048 pubkey (AES-wrapped), encrypts outgoing report. [06](06-crypto-risk.md) |
 | CapCut runtime leaf names | ◑ dynamic-only | built at runtime; dumped via frida (`tools/ondevice`), not static |
 

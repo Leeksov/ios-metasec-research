@@ -8,9 +8,13 @@
 - `SettingsEncrypt` wrapper `sub_104F2AF24`, `PBStringEncrypt` wrapper `sub_104F88818`. The cache
   cipher key = MD5(scheme name): the hardcoded obf const in `sub_104F2AF24` decodes (cipher cB) to the
   ASCII **"SettingsEncrypt"**; `.msp` analogously "PBStringEncrypt".
-- Cache cipher (`.mss`/`.msp`) = a **custom additive stream cipher with AEAD auth**, key = raw `MD5(scheme_name)`:
-  `sub_104F40818` → `sub_10501B128` → `sub_10501B1E4` → keystream monolith `sub_105F1F4A8` (NOT AES/RC4/ChaCha;
-  the `BR X5` is dead code). Plaintext not yet recovered — see [07 — cache format](07-cache-format.md).
+- Cache cipher (`.mss`/`.msp`/`.msf3`) = **standard XXTEA (Corrected Block TEA), decrypt**, key = raw
+  `MD5(logical_name)` (4 LE words): `sub_104F40818` → `sub_10501B128` → driver `sub_10501B1E4` → real XXTEA
+  at `sub_10501B42C`(new)/`sub_10501B7B4`(update)/`sub_10501B53C`(final, last-word=length authenticator).
+  The vtable `off_10DC8A440`/`sub_105F1F4A8` was a decoy (runtime opaque-predicate delta redirects to 0x10501Bxxx).
+  Validated code `tools/cache/mss_xxtea.py`; algorithm proven by synthetic round-trip through the real reader.
+  Captured sample blobs don't decrypt (real reader returns NULL; they carry extra framing) — see
+  [07 — cache format](07-cache-format.md).
 - Self-contained AES: block `sub_10584B470`/`sub_10584B6BC`, S-box `0x10a8fee58`; one-shot `sub_10584BC90`.
   Second AES (TTNet/Gorgon) `sub_104B0AC8C`, S-box `0x10a88d958`.
 - RNG: `/dev/urandom` reader `sub_10501A528` (path deobf by LCG seed 0xDEADBEEF) → 16-byte key/nonce.

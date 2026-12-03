@@ -1,39 +1,34 @@
-# `.mss_` / `.msp_` cipher — confirmed parts + emulator keystream oracle
+# `.mss_` / `.msp_` / `.msf3_` cipher — SOLVED: **XXTEA** (not a stream cipher)
 
-The cache cipher for `.mss_`/`.msp_`/`.msf3_` is a **custom additive stream cipher with an appended
-authenticator** (AEAD-style). Verified by disassembly + IDA emulation on DreaminaOversea
-(`ea54f4589cb3`). The keystream generator (`sub_105F1F4A8`, ~29KB flattened) is not yet reimplemented;
-the **plaintext is not yet recovered** (see `docs/07-cache-format.md` for the two open hypotheses).
+Superseded framing: this file previously described a "custom additive stream cipher + keystream monolith
+`sub_105F1F4A8`". That was WRONG. The real cipher is **standard XXTEA**, fully reversed and validated.
+Use **`tools/cache/mss_xxtea.py`** (decrypt/encrypt, self-test round-trips). Verified by disassembly +
+Unicorn emulation of the real reader on DreaminaOversea (`ea54f4589cb3`).
 
-## Confirmed
+## What it is
 ```python
-import hashlib
-def mss_key(scheme_name: str) -> bytes:
-    # raw MD5 of the ASCII scheme name, NO trailing NUL, 16 bytes (AES-128-size key buffer)
-    return hashlib.md5(scheme_name.encode()).digest()
-
-def decrypt(ciphertext: bytes, keystream: bytes) -> bytes:
-    # additive stream cipher: plaintext = ciphertext XOR keystream(key)
-    return bytes(c ^ keystream[i] for i, c in enumerate(ciphertext))
+# key = raw MD5(logical_name), 16 bytes = 4 little-endian words
+# decrypt = XXTEA-decrypt(whole_file_as_LE_words, key); then last word = plaintext length (authenticator)
+from tools.cache.mss_xxtea import decrypt, encrypt
+decrypt(blob, "mssdk_setting")   # -> plaintext bytes, or None if the length-word check fails
 ```
-Scheme names (de-obfuscated from 16-byte consts via `sub_104F2B620`): `.mss` = "SettingsEncrypt",
-`.msp` = "PBStringEncrypt". `MD5("SettingsEncrypt")` = `3c6af4b9bc873e0a4b068341ada8c9b9`.
+- Standard XXTEA: `DELTA=0x9E3779B9`, `rounds = 6 + 52//nwords`, `v[p] -= MX` (decrypt).
+- The binary obfuscates the sum schedule: `sum_init=(52//n)*DELTA+0xB54CDA56` (==rounds·DELTA), and
+  `sum -= DELTA` as `sum=(sum^0x61C88646)+(0xC3910C8C&(sum<<1))+1`. Reimpl is byte-exact vs. the worker.
 
-## Keystream oracle via the IDA emulator (mechanically correct)
-Run the real worker on an all-zero "ciphertext" of length N → the in-place buffer at `0x10501b3ac`
-(just before free) is `keystream[0:N]` for that key; then XOR with the real blob.
+## Real functions (the obf vtable `off_10DC8A440` decoys into these at runtime)
+- new   `sub_10501B42C` — pack bytes into ceil(len/4) zero-padded LE words.
+- update `sub_10501B798`→`sub_10501B7B4` — XXTEA decrypt the word array.
+- final `sub_10501B53C` — last decrypted word = plaintext length L (valid iff 4n-7≤L≤4n-4); copy L bytes, else NULL.
+- `sub_10501B918` = control-flow-flattening junk (adds X0 to LR to skip the following `SUB SP` bytes).
 
-1. build arg0 = Rust slice {ptr→zeroed N bytes, len=N}, arg1 = {ptr→MD5(scheme), len=16}
-2. call `sub_104F40818(arg0, arg1, X8=out)`; break at `0x10501b3ac`; read N bytes = keystream
-3. `decrypt(blob, keystream)`
+## Key schedule
+Reader `sub_104FD8B50` → `key = sub_104F3CF7C(logical_name, 0)` = raw MD5(name), no salt/global.
+Logical names (SHA1 → filename confirmed): `mssdk_setting`(.mss), `sdi_v2`/`def`(.msp), `mssdk`(.msf3).
+The public API `sub_104F2AF24` ("SettingsEncrypt", MD5 3c6af4b9…) is a separate HEX-string entry, not the cache path.
 
-CAVEAT: with the documented scheme names this currently yields garbage and the worker returns NULL
-(auth fail) — consistent with a global/lazy-static cipher state not populated in isolated emulation,
-or extra key material. Resolve by emulating the full loader `sub_104F2AF24` (module ctors first), or
-reversing `sub_105F1F4A8` setkey, or a frida hook on-device.
-
-## Call chain
-`sub_104F40818(ct, key, X8=out)` → `sub_10501B128` (Q0=key[:16], NUL-scan, zero-pad 16) →
-`sub_10501B1E4` (driver; obf vtable `off_10DC8A440` = {new 0x105f1f74c, 0x105f1f940, final 0x105f1f85c,
-update 0x105f1fab8} — all into `sub_105F1F4A8`). `sub_104F446D8` = skip-16-bytes trampoline (the `BR X5`
-at 0x104f40858 is dead). NOT AES/RC4/ChaCha20/Salsa20.
+## Samples caveat
+`mss_xxtea.decrypt()` returns None on the captured sample blobs — the REAL SDK reader also returns NULL on
+them (emulated end-to-end). dr_mss=138 B / dr_msp=223 B aren't multiples of 4, so they are not raw XXTEA ct;
+they carry extra framing of unknown provenance. The algorithm is proven correct via synthetic round-trip
+through the real reader. See `samples/runtime_dumps/mss_cipher_progress.md`.
