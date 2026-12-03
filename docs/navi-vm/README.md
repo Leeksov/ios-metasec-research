@@ -58,8 +58,8 @@ loader `0x109CF66C0`.)
 
 ```mermaid
 flowchart LR
-  code["code section body"] -->|parse 0x109CE9EF8| ir["0x30-byte IR records"]
-  ir -->|lower 0x109CF41E8<br/>offset table 0x0B2E77E8 (250×u16)<br/>+ case base 0x109CF4258| hs["native handler-pointer stream"]
+  code["code section body"] -->|parse| ir["0x30-byte IR records<br/>parser 0x109CE9EF8"]
+  ir -->|lower| hs["native handler-pointer stream<br/>lowering 0x109CF41E8<br/>offset table 0x0B2E77E8 250 x u16<br/>case base 0x109CF4258"]
   hs -->|thread| run["ldr x4,[x0,#0x20]! ; br x4"]
 ```
 

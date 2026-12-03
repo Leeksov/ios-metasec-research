@@ -1,18 +1,21 @@
-# Proprietary / third-party binaries & samples — never commit
-samples/
+# --- Keep OUT of git ---
+# device-specific / per-install pulls (device-bound, PII-adjacent) and unrelated assets
+samples/device_cache_modules/
+samples/ms_blobs/
+samples/_old_navianalysis_claude/
+# big proprietary app binaries (live in ~/Downloads, never in repo)
 *.ipa
-*.ccf
 *_bin
 *.dylib
 *.so
 *.deb
-# device pulls / per-install data
-**/device_cache_modules/
-# build/tooling junk
+# tooling junk
 .theos/
 packages/
 __pycache__/
 *.pyc
 .DS_Store
-# transcripts / local
 *.jsonl
+
+# NOTE: samples/navi_ccf_containers/ (.ccf) and samples/navi_extracted/ ARE tracked
+# on purpose — server-distributed Navi VM module examples (not device-specific).

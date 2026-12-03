@@ -1,18 +1,22 @@
 # metasec string obfuscation
 
-metasec hides its constant strings in `__const`, decrypted lazily into `__data`/`__bss` on first use
-under an atomic once-flag. **The scheme is per-build (compiler-codegen-specific), not one algorithm.**
-So far two fully reversed (Dreamina, Hypic); CapCut pending.
+metasec hides its constant strings differently in each build. **The scheme is per-build
+(compiler-codegen-specific), not one algorithm.** Three builds reversed:
 
-| | **Dreamina** `ea54f4589cb3` | **Hypic** `547da731befa` |
-|---|---|---|
-| Key | fixed immediate `0xDEADBEEF` | **per-string random key buffer** in `__const` |
-| Cipher | per-dword `XOR 0xDEADBEEF` + {ROR#23 \| prev-chain \| LCG} (3 variants) | plain byte `XOR` of two pads (one-time-pad) |
-| Data | ciphertext in `__const` → `__bss` | cipher **and** key both in `__const` (key NUL-terminated → length) |
-| Pointer hide | relative `base+delta` | three absolute `ADRL` (X0=cipher, X1=dst, X2=key) |
-| Decoder | ~377 inline stubs | 2 shared fns `sub_1064A8910` (348) / `sub_105CB190C` (89) |
-| Guard | atomic once-flag | atomic once-flag (`LDAR`/`STLR`) |
-| Recovered | 2179 | 437 |
+| | **Dreamina** `ea54f4589cb3` | **Hypic** `547da731befa` | **CapCut** `25379402046a` |
+|---|---|---|---|
+| Idea | XOR ciphertext in `__const` → `__bss` | per-string one-time-pad in `__const` | **nothing stored** — strings built from instruction immediates |
+| Key | fixed immediate `0xDEADBEEF` | per-string random key buffer | n/a (no cipher) |
+| Cipher | per-dword `XOR 0xDEADBEEF` + {ROR#23 \| prev-chain \| LCG} | plain byte `XOR` of two pads | n/a |
+| Decoder | ~377 inline stubs | 2 shared fns `sub_1064A8910`/`sub_105CB190C` | none (inline `movz`/`movk`) |
+| Pointer hide | relative `base+delta` | three absolute `ADRL` | immediates are the data |
+| Recovered | 2179 | 437 | 46,360 distinct (195k sites) |
+
+Note: CapCut's **0xDEADBEEF** cluster (decoders `0x14589e04`/`ebc`/`f74`) is the **Pangle Ad SDK**,
+not metasec — same 3-variant algorithm as Dreamina (cross-SDK reuse of that obfuscator). CapCut's
+metasec *leaf* identifiers (`.iphonems`, `InitMSRiskDetectModule`, `secdeviceid`, `byteVMMain`, …)
+are **not static** — the C++ metasec core builds them at runtime, so they need a dynamic/on-device
+dump (0 static hits in every representation tested).
 
 ---
 
@@ -55,8 +59,20 @@ Harvest = statically resolve the `ADRL X0`/`ADRL X2` pair before each `BL` to th
 ~700-char embedded base64 blob (candidate RSA key/cert) and the `/ri/report` request fields
 (`sdkver`/`appver`/`deviceplatform`/`did`). Set `METASEC_BIN` to the Hypic Mach-O to re-run.
 
+## CapCut scheme (`tools/deobfuscator/capcut_strings.py`)
+
+No stored strings and no cipher: each string is **materialised at its use site** as a `movz`/`movk`
+immediate chain — the plaintext bytes *are* the little-endian immediates. The "obfuscation" is that
+nothing ever lands in `__cstring`, so string scanners find nothing. Inline SSO layout (16 bytes, cap 15):
+`bytes[0..14] = data`, `bytes[15] = 0xE0 | length`. Example: `0x898f5b4` builds `"captcha"`, tag
+`0xE7` (`0xE0|7`). Harvest = reconstruct the immediate chains → **46,360 distinct** strings
+(`FullFaceDetect`, `captcha`, `deviceID`, `encrypt_key`, `app_secret`, `JSBRiskControl`, `HDR-Sign`, …).
+Strings >15 chars are assembled at runtime from parts, so long metasec leaf names don't appear
+statically. Set `METASEC_BIN` to the CapCut Mach-O to re-run.
+
 ## Portability (important)
-NOT plug-and-play across the family — each build re-implements the hide. Dreamina = fixed-key dword
-XOR + relative pointers; Hypic = per-string OTP + absolute ADRL. Only the *idea* (once-guarded decode
-of `__const` data) is shared; the decoder, key source, cipher and pointer encoding must be
-re-identified per build. CapCut (119 DEADBEEF sites, likely a third profile) — agent in progress.
+NOT plug-and-play — each build re-implements the hide: Dreamina = fixed-key dword XOR + relative
+pointers; Hypic = per-string OTP + absolute ADRL; CapCut = inline-immediate SSO (no cipher) + a
+separate Pangle 0xDEADBEEF path. Only the *goal* (no plaintext in the string table) is shared; the
+mechanism must be re-identified per build. On-device dumping is the only route to CapCut's
+runtime-built metasec leaf identifiers.
