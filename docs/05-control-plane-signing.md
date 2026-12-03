@@ -27,3 +27,12 @@ Fallback path (TTNet absent) = raw `NSURLSession` → **unsigned**. mssdk itself
 (header dict `sub_104F6B9E8`).
 
 `http_reqsign`/`secdeviceid`/`model_distribution` are **Heimdallr APM metric category names**, not endpoints.
+
+## Confirmed at runtime (CapCut, live frida dump)
+The on-device dump (`tools/ondevice/frida_metasec_dump.py`) confirms the control-plane endpoints as
+runtime-built strings: **`/ms/get_seed`** (bootstrap), **`/ms/dyn/check`**, **`/ms/dyn/task`**,
+**`/ri/report`** (+`/ri/report_ext`). Host roster (region/brand variants):
+`mssdk-sg.byteoversea.com`, `mssdk-sg.capcutapi.com`, `mssdk-sg-bu.byteintlapi.com`,
+`mssdk-va.byteoversea.com`, `mssdk-va.capcutapi.com`, `mssdk-v2-boot.capcutapi.com`,
+`mssdk.capcutapi-us.com`, `mssdk-sg.tiktok.com`. Request tag seen live:
+`module_check: reqInter;1;sandbox;x-metasec-mssdk-used`. Full list: `data/decoded-strings/capcut_runtime_strings.txt`.

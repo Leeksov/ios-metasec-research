@@ -1,17 +1,16 @@
 # CapCut metasec strings recovered at RUNTIME via frida memory scan (device).
-# Device identifiers (iid/did/lc_id/logID/addrs) REDACTED. Proves the metasec
-# leaf names are built at runtime (0 static hits). Endpoints: mssdk-sg.byteoversea.com
-# -> mssdk-sg.capcutapi.com /ri/report ; /ms/dyn/check ; sdk_ver v05.01.08-alpha.17-ov-iOS.
+# Proves the metasec leaf names are built at runtime (0 static hits). Device IDs/logIDs excluded.
+# Tool: tools/ondevice/frida_metasec_dump.py. Endpoints: /ms/get_seed /ms/dyn/check /ms/dyn/task /ri/report
+# Hosts: mssdk-sg.byteoversea.com / mssdk-sg.capcutapi.com / mssdk-va.* / mssdk.capcutapi-us.com
 
-"action_InitMSRiskDetectModule" : 1
-"consume_DoReportRiskInfo" : 961
-"consume_InitMSRiskDetectModule" : 0
 .iphonems
 .msf3_
 .msp_
 .mss_
 /.iphonems
 /ms/dyn/check
+/ms/dyn/task
+/ms/get_seed
 /ri/report
 /ri/report_ext
 /var/jb
@@ -19,14 +18,13 @@
 /var/jb/Applications/Zebra.app
 /var/jb/usr/bin/dpkg
 /var/jb/usr/lib/libjailbreak.dylib
-08-alpha.17-ov-iOS&sdk_ver_code=<id>&app_ver=20.4.0&version_code=20.4.0.95&aid=3006&sdkid=&subaid=&iid=<id>&did=<id>&bd_did=<id>&client_type=inhouse&region_type=ov&mode=2&msgtk=1","url_chain":["https://mssdk-sg.byteoversea.com/ri/report?lc_id=<id>&platform=iOS&device_platform=ios&sdk_ver=v05.01.08-a
-220] track event (3019, service_monitor, secdeviceid)
-311] ignore event (3019, service_monitor, secdeviceid): drop data
 DoReportRiskInfo
 InitMSRiskDetectModule
 dyn_deviceid
 dyn_seed
+https://mssdk-sg.byteoversea.com
 module_check: reqInter;1;sandbox;x-metasec-mssdk-used
+msmodel_ca
 msmodel_captcha.app_status_count
 msmodel_captcha.motion_count
 msmodel_captcha.notth
@@ -35,11 +33,21 @@ msmodel_captcha.text_edit_count
 msmodel_captcha.touch_count
 msmodel_data_report_count
 msmodel_data_report_tsp
+msmodel_queue
+mssdk-sg-bu.byteintlapi.com
+mssdk-sg-bu.byteoversea.com
+mssdk-sg.byteoversea.com
+mssdk-sg.capcutapi.com
+mssdk-sg.tiktok.com
+mssdk-v2-boot.capcutapi.com
+mssdk-va-bu.byteintlapi.com
+mssdk-va.byteoversea.com
+mssdk-va.capcutapi.com
+mssdk.capcutapi-us.com
+mssdk16-normal-us-ttp.capcutapi.us
+mssdk_config
+mssdk_mode
+mssdk_native
 process_dylds_check.auto_click
-qInter;1;sandbox;x-metasec-mssdk-used","network_amount
 safetyNet
-sdk_ver=v05.01.08-alpha.17-ov-iOS&sdk_ver_code=<id>&app_ver=20.4.0&version_code=20.4.0.95&aid=3006&sdkid=&subaid=&iid=<id>&did=<id>&bd_did=<id>&client_type=inhouse&region_type=ov&mode=2&msgtk=1","https://mssdk-sg.capcutapi.com/ri/report?lc_id=<id>&platform=iOS&device_platform=ios&sdk_ver=v05.01.08-a
 secdeviceid
-secdeviceidservice_monitor{
-x;x-metasec-mssdgoods_type
-x;x-metasec-mssdk-used","network
