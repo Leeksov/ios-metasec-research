@@ -19,3 +19,6 @@ __pycache__/
 
 # NOTE: samples/navi_ccf_containers/ (.ccf) and samples/navi_extracted/ ARE tracked
 # on purpose — server-distributed Navi VM module examples (not device-specific).
+
+# on-device runtime dumps (contain live device/install IDs = PII)
+samples/runtime_dumps/
