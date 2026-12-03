@@ -1,0 +1,467 @@
+ %lld#%s
+!invalid!
+!noperm!
+!notset!
+!novalue!
+%.0f,%.0f
+%.1f
+%.3f,%.3f,%.3f|
+%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+%1.15g
+%d_ss
+%i.%i.%i
+%lf
+%lg
+%lld
+%lld#%s
+%lld,%d
+%lld,%d,%.2f,%.2f,
+%lld,%d,%.2f,%.2f,%@
+%lld,%d,%d;%lld,%d,%d
+%lld,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f
+%s%s
+%s-%d-%d-
+%s-%s-%s
+%s/%s
+%s/%s%s
+%s/%s/%s/
+%s: register failed, taskID: %s, handleID return %d
+%s:%d
+%s_%s
+%u.%u.%u.%u
+*/*
+,WN_,
+-:oailed
+.dy/tasks
+.iphonems
+.msdpr	
+.msf3_
+.msfs_
+.mss_
+/.iphonems
+/Applications/Cydia.app
+/Applications/Sileo.app
+/dev/urandom
+/Library/LaunchDaemons/
+/Library/MobileSubstrate/MobileSubstrate.dylib
+/Library/TweakInject
+/ms/dyn/check
+/private/preboot
+/private/preboot/basebin/libjailbreak.dylib
+/private/var/MobileSoftwareUpdate/mnt1/System
+/System/Library/
+/System/Library/CoreServices/SystemVersion.plist
+/usr/lib
+/var
+/var/jb/Applications/Zebra.app
+/var/jb/usr/bin/dpkg
+/var/jb/usr/lib/libjailbreak.dylib
+/var/mobile
+00000000-0000-0000-0000-000000000000
+0123456789abcdef
+0WDb1WDP*]
+1.3.3
+1180
+1233
+1340
+1811
+22076487
+259
+2657
+2G CDMA1
+2G EDGE
+2G GPRS
+3006
+3019
+310024
+3332
+364225
+385522
+3G CDMA0
+3G CDMAA
+3G CDMAB
+3G H("
+3G HSDPA
+3G HSUPA
+3G WCDMA
+4082
+473824
+4G LTE
+5256
+580589
+5G NR
+5G NRNSA
+662155
+765a581a
+8660
+:--Debug--:
+:--Error--:
+:--Info--:
+<NULL>
+[mnet_ntoa error]
+__linkedit
+__LINKEDIT
+__pagezero
+__restrict
+__text
+__TEXT
+`bbp
+`bfh
+`fb`24
+`pll
+ab+
+abort message: zp:die %lu %lu
+abort message: zp:die2 %lu %lu
+acc
+Accept
+AccessibilityAudit
+action
+advertisingIdentifier
+aid
+ajxede_toe1_
+allocation failed
+android
+antiauto_client_inteli_model
+app_installed_check
+app_package_name
+app_version
+appID or sdkId should not be empty!
+application/octet-stream
+archive is too large
+ASIdentifierManager
+attest.off
+attestKey:clientDataHash:completionHandler:
+audio encode
+audio encode2
+auto_request_update
+autoReport
+availableInputs_
+axxede_toef_
+bafea7ed
+basic_string
+bb`\.0
+bbpb
+bJb\7g
+blld55
+bootsoft
+broadcast
+buf error
+buffer too small
+byan
+byli
+c[o*#06#
+camera_status
+can not del file: %s ,error:%s 
+can not open dir,check path or permission!
+ce689527
+celluar
+CFBundleShortVersionString
+chan26
+class
+code
+cold_start
+com.apple
+compression failed
+config_id
+Connection
+consume
+content-[optional]
+Content-Type
+content_processing
+contentType
+CRC-32 check fai22
+ct.ttrcb
+CTRadioAccessTechnologyCDMA1x
+CTRadioAccessTechnologyCDMAEVDORev0
+CTRadioAccessTechnologyCDMAEVDORevA
+CTRadioAccessTechnologyCDMAEVDORevB
+CTRadioAccessTechnologyEdge
+CTRadioAccessTechnologyeHRPD
+CTRadioAccessTechnologyGPRS
+CTRadioAccessTechnologyHSDPA
+CTRadioAccessTechnologyHSUPA
+CTRadioAccessTechnologyLTE
+CTRadioAccessTechnologyNR
+CTRadioAccessTechnologyNRNSA
+CTRadioAccessTechnologyWCDMA
+currentInputs_
+da6935f4
+data error
+Date
+date
+db292af3
+decompression failed or archive is corrupted
+device_battery_level
+device_battery_state
+device_info
+device_model
+device_screen_size
+device_status
+device_type
+dfff
+dflh25
+dh`p
+did
+did_callback
+digitizerDensity
+digitizerMajorRadius
+digitizerMinorRadius
+DoReportRiskInfo
+download
+ds1
+DSRP
+dt1
+dummy_sub
+dyld_debugger_notification
+DYLD_INSERT_LIBRARIES
+dyn_deviceid
+dyn_last_update_time
+dyn_seed
+dyn_version
+e11
+EEE, dd MMM yyyy HH:mm:ss zzz
+en0
+en_US_POSIX
+EnableHttpReqSignModule
+env_hook
+env_root
+error
+ERROR go heaven1
+error-0:%@
+error-1:below11
+error-2:Not Supported
+error-3:unknown
+error-4:did timeout
+euler
+failed finding central directory
+false
+fbdf
+file create failed
+file error
+file ms_close failed
+file ms_open fai22
+file ms_read failed
+file ms_stat fai22
+file ms_write failed
+file not found
+file seek failed
+file too large
+garbled
+gdb_image_notifier
+generateKeyWithCompletionHandler:
+GET
+GMT
+go heaven2
+go heaven3
+gyro
+h63QSdBCiT/z0WU6rdQv6Q
+HMDSDKMonitorManager
+HMDTTMonitorUserInfo
+http
+http_reqsign
+HttpRequestCallback
+https://%s%s.%s
+hw.l2cachesize
+hw.machine
+hw.physicalcpu
+i.isnssdk.com
+identifierForVendor
+iid
+inhouse
+InitMSRiskDetectModule
+internal error
+invalid filename
+invalid header or archive is corrupted
+invalid parameter
+IOKit
+ios
+iOS
+ipv4
+ipv6
+jfpj22
+jjp`89
+Keep-Alive
+key error: %ld
+kSGMReachabilityChangedNotification
+lf``
+lgi.rrrt
+logged
+logid-error-verify
+mac
+map::at:  key not found
+METASEC
+micphone_status
+model_distribution
+mon.byteoversea.com
+motion
+ms_way_count_key
+ms_way_value_key
+msat_at_st_ro
+msat_k_ror_local
+msat_key_key_local
+msat_ne_er_ro
+msat_ob_ror_local
+msat_objc_sc_lo
+msat_on_ta_lo
+msat_re_du_lo
+msat_test_key_local
+msat_times_key_local
+msat_token_key_local
+msext
+msmodel_ca
+msmodel_captcha.app_status
+msmodel_captcha.app_status_count
+msmodel_captcha.camera_status
+msmodel_captcha.data_report
+msmodel_captcha.data_report_count_1d
+msmodel_captcha.fly_mode
+msmodel_captcha.micphone_status
+msmodel_captcha.motion
+msmodel_captcha.motion_count
+msmodel_captcha.notth
+msmodel_captcha.phone_volume_size
+msmodel_captcha.switch_key
+msmodel_captcha.text_edit
+msmodel_captcha.text_edit_count
+msmodel_captcha.touch
+msmodel_captcha.touch_count
+msmodel_captcha.wifi_status
+msmodel_data_report_count
+msmodel_data_report_tsp
+msmodel_queue
+mssdk_setting
+NAVI Call failed: %u
+NAVI ouptutLen = %lld
+NAVI Register Failed, %u
+NAVI StartSession FAILED: %u
+ndlj
+need dictionary
+network_tag_is_first_start_up_mssdk
+networkStatusForFlags
+no error
+no network
+not a ZIP archive
+null
+objc error: %ld
+os_language
+os_type
+os_version
+out of memory
+output
+package
+parameter error
+params
+PBStringEncrypt
+pdp_ip0
+phnf24
+phone_volume_size
+ping
+platform
+PNS_EVENT_ENTER_THIRD_CONTAINER
+PNS_EVENT_LEAVE_THIRD_CONTAINER
+POST
+ppp
+probability
+process_dylds_check.auto_click
+ProductBuildVersion
+ProductVersion
+ProxyAutoConfigEnable
+r+b
+rdk2_ms
+read file error
+RegisterTask
+ReportType
+RequestRetryResult
+respone resultcode: %d, message: %s
+result
+rf`b
+risk_inspect
+rpath
+rsk2_ms
+rt3
+rtk2_ms
+s10
+s12
+s13
+safetyNet
+SaveSensorData
+schedule_report_interval
+sdi
+sdi_v2
+sdk can't call this API
+sdk_aid
+secdeviceid
+seed_count
+seed_pull_interval
+seeds
+server_tsp_diff
+setting
+setting_version
+SettingsEncrypt
+skip notify
+SSD c N
+SSD z N
+st1
+st2
+st3
+status
+stream end
+stream error
+success
+summary
+t=%d;n=%d
+tap
+task %lld: already registered!
+task_pull_interval
+text
+This appid can't call this API
+thread
+thread constructor failed
+too many files
+touch
+true
+ttl
+ttm_settings_ios
+TTNetworkManager
+TTResponseFilterObject
+tun
+tyatxxa
+u%04x
+uid
+undefined error
+unexpected decompressed size
+unique_lock::lock: already locked
+unique_lock::lock: references null mutex
+unique_lock::unlock: not locked
+unknown
+unknown error
+unsupported central directory size
+unsupported encryption
+unsupported feature
+unsupported method
+unsupported multidisk archive
+update_verify
+ur.qazwsxedc
+URL
+v05.02.07-alpha.7
+validation failed
+vector
+version
+version error
+w+b
+WebsocketRequestCallback
+wifi
+wifi_status
+write calledback failed
+www.apple.com
+x-tt-request-tag
+xxbe
+xxdc
+xxen
+xxnec
+xxocsu
+xxsibt
+xxst
+xxsu
+xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+}n8failed

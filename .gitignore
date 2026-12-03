@@ -1,0 +1,18 @@
+# Proprietary / third-party binaries & samples — never commit
+samples/
+*.ipa
+*.ccf
+*_bin
+*.dylib
+*.so
+*.deb
+# device pulls / per-install data
+**/device_cache_modules/
+# build/tooling junk
+.theos/
+packages/
+__pycache__/
+*.pyc
+.DS_Store
+# transcripts / local
+*.jsonl
