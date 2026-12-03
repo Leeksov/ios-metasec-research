@@ -1,0 +1,6 @@
+# Python deps for the tooling in tools/
+frida==17.11.0          # on-device dumping/hooking (tools/dynamic, tools/ondevice)
+pycryptodome            # AES etc. (tools/cache)
+capstone                # arm64 disasm (tools/deobfuscator, emulator)
+unicorn                 # off-device emulation harness (tools/emulator)
+lief                    # Mach-O parsing (tools/emulator)
