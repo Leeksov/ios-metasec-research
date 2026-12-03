@@ -31,3 +31,14 @@ from `https://%s%s.%s` over `i.isnssdk.com`, gated by `mssdk_setting`/`schedule_
 A downloaded metasec task is executed by instantiating a Navi engine: driver `sub_104FEDE2C` (tag
 `METASEC`) ← `RegisterTask sub_104F5CCE8`; engine create `sub_109DC85A0`, program register
 `sub_109DCAB04`. Full VM spec, container format and tooling: **[Navi VM](navi-vm/README.md)**.
+
+## Report encryption — Hypic `/ri/report` (tps hybrid)
+The risk-report module ships an embedded **RSA-2048 public key**, itself stored AES-encrypted +
+base64 (defence in depth). Load path `sub_105CBA9A0`: OTP-decode three `__const` consts →
+AES key `"y1B9Q#2020072zzzz"` + IV `"072y1Bvz9Q3#20vz0"` (custom AES, T-tables `0x10c4e2388…`, NOT
+CommonCrypto) + a 704-char base64 blob → `sub_105CB2D68` ("tps decrypt": b64-decode 704→528, AES) →
+516-byte raw key `uint32 bitlen=0x800 ‖ 256B modulus ‖ 256B exp(=65537)` (ByteDance `bitlen‖N‖e` import
+form, not DER). The key is fed as X2 to `sub_105CB3814` ("tps encrypt", `;`-separated hybrid output) and
+stored at report-ctx `+0x190` → used to **encrypt the outgoing `/ri/report` body** (RSA-wraps the AES
+session key). It is an outgoing-encryption key, not a response verifier. Extracted:
+`data/decoded-strings/hypic_tps_rsa2048_pub.{pem,pkcs1.pem,blob.hex}` (validated `openssl rsa -pubin`).
