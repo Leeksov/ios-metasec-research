@@ -70,6 +70,16 @@ nothing ever lands in `__cstring`, so string scanners find nothing. Inline SSO l
 Strings >15 chars are assembled at runtime from parts, so long metasec leaf names don't appear
 statically. Set `METASEC_BIN` to the CapCut Mach-O to re-run.
 
+**Runtime recovery (frida, on-device)** — the long leaf names that aren't static were dumped live
+with `tools/dynamic/frida_metasec_dump.py` (native `Memory.scanSync` of the running process over a
+metasec needle set): `.iphonems`, `.msp_`/`.mss_`/`.msf3_`, `InitMSRiskDetectModule`,
+`DoReportRiskInfo`, `secdeviceid`, `dyn_seed`/`dyn_deviceid`, `msmodel_captcha.*`,
+`process_dylds_check.auto_click`, `safetyNet`, `module_check: reqInter;1;sandbox;x-metasec-mssdk-used`,
+and live endpoints `mssdk-sg.byteoversea.com`→`mssdk-sg.capcutapi.com` `/ri/report`, `/ms/dyn/check`,
+`/ri/report_ext` (SDK `v05.01.08-alpha.17-ov-iOS`, aid 3006, region_type=ov). Redacted dump:
+`data/decoded-strings/capcut_runtime_strings.txt` (device ids stripped). This confirms CapCut's
+metasec core builds its string table at runtime.
+
 ## Portability (important)
 NOT plug-and-play — each build re-implements the hide: Dreamina = fixed-key dword XOR + relative
 pointers; Hypic = per-string OTP + absolute ADRL; CapCut = inline-immediate SSO (no cipher) + a
