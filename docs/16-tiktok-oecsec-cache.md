@@ -9,15 +9,22 @@ Scope covered here:
   and plain 128-byte hex-named files.
 - `mssdk/ov/.msf3_*` — 16 files, the `ov` ("overpass") cache family.
 
+> ⚠ **CORRECTION (authoritative: `docs/07` / `docs/00`).** Where this doc earlier called the
+> `.css_/.ooo_/.msf3_` cipher **"device-keyed"**, that was an inference from brute-forcing the *wrong*
+> key schedule. The cross-app evidence proves the family is a **name-keyed, nonce-less stream cipher**
+> (key = `MD5(logical_name)`, identical keystream across installs/apps — not device-bound). The
+> keystream *generator* is still OPEN, but the keying is **name-only**. Treat "device-keyed" below as
+> superseded.
+
 ## TL;DR
 
 | Prefix | Count | Sizes | Cipher verdict | What it is |
 |---|---|---|---|---|
 | plain 128B (`75610f50…`,`9893091c…`,`eaf803ae…`) | 3 | 128 | **msfs AES-256-ECB, SOLVED, off-device** | motion-sensor stream caches `1_ss`/`2_ss`/`3_ss` |
 | `.css_` (1-byte) | 1 | 1 | **plaintext** | single ASCII flag/counter = `'0'` |
-| `.css_` (8 / 94-byte) | 3 | 8,8,94 | encrypted, **device-keyed** (not name-keyed) | OEC client-side-signing (CSID) state |
-| `.ooo_` | 1 | 112 | encrypted, **device-keyed** | OEC area blob |
-| `.msf3_` | 16 | 8…564 | encrypted, **device-keyed** (one 8B is the only exception-free case) | `ov` runtime cache records |
+| `.css_` (8 / 94-byte) | 3 | 8,8,94 | encrypted, **name-keyed stream** (same family as `.mss/.msp`; keystream OPEN) | OEC client-side-signing (CSID) state |
+| `.ooo_` | 1 | 112 | encrypted, **name-keyed stream** | OEC area blob |
+| `.msf3_` | 16 | 8…564 | encrypted, **name-keyed stream** (one 8B trivial) | `ov` runtime cache records |
 
 Resolved logical names: **`1_ss`,`2_ss`,`3_ss`** (plain-128 only). Every `.css_/.ooo_/.msf3_`
 filename hash is **unresolved** — their logical names are runtime-built and not recoverable by
@@ -117,7 +124,7 @@ against the real stream cipher). **Off-device decryption is blocked pending the 
 Plaintext/clear vs encrypted:
 - **Plaintext:** `.css_1f14…` (1-byte `'0'` flag) only.
 - **Off-device decryptable:** the 3 plain-128 msfs sensor caches.
-- **Encrypted, device-keyed (blocked):** `.css_5db0…`,`.css_fae2…`,`.css_4ed6…`, `.ooo_3cb4…`,
+- **Encrypted, name-keyed stream (blocked on keystream generator):** `.css_5db0…`,`.css_fae2…`,`.css_4ed6…`, `.ooo_3cb4…`,
   and all 16 `.msf3_*`.
 
 ## Reproduce
@@ -135,7 +142,7 @@ python3 tools/cache/msfs_decrypt.py <oecsec/75610f50…|9893091c…|eaf803ae…>
 
 ## Open
 
-- Real on-disk cipher + key derivation for the `.mss/.msp/.msf3/.css/.ooo` family (device-keyed) —
+- Real on-disk cipher + key derivation for the `.mss/.msp/.msf3/.css/.ooo` family (name-keyed stream, keystream OPEN) —
   owned by the sibling `.mss`/`.m` effort; once its key/derivation lands, decrypt css/ooo/msf3 with
   their own logical names.
 - Logical-name recovery for `.css_/.ooo_/.msf3_` requires locating the runtime filename builder

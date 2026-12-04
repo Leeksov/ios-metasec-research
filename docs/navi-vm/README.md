@@ -89,10 +89,13 @@ signature blob. **ABI:** `entry(i64)` takes a pointer to a ctx struct in `r0`, r
 result; ctx = ptr/len pairs fed to SHA-256 (`+0x00 ptr,+0x08 u32,+0x10 ptr,+0x18 len,…,+0x68 u16,+0x70 ptr,
 +0x78 len,+0x80 i64,+0x88 u32`). Byte-identical to the baseline copy embedded in TikTok's MusicallyCore.
 
-### `dy_229` — custom transform / cipher
-`entry`→`f8` (8798 insns) runs a **proprietary transform over a 204-entry 32-bit S-box/table**; no known
-crypto signature (not AES/SHA/etc.). pool208, 4 imports, 15 bodies, 78,886 B of code. Purpose = an
-obfuscation/whitebox step in the request pipeline (feeds the signer).
+### `dy_229` — custom 160-bit ARX content hash
+`entry`→`f8` (8798 insns) is a **custom, unkeyed 160-bit ARX hash** (SHA-1/RIPEMD-160 class: custom IV
+`F9436C19 AD11F245 9412DF88 8459B1C0 2E4EAD43` + ~102 round constants; 64-byte blocks, 20-byte BE output).
+pool208, 4 imports, 15 bodies, 78,886 B. ⚠ **Not** an S-box/whitebox — the "204-entry 32-bit S-box/table"
+earlier wording is wrong (the 536-byte data blob is all-zeros; the 120 pool constants are ARX round
+constants). It digests a request component and the host feeds the tag into the signer's ctx. Byte-exact
+reimpl: `tools/signing/dy_229.{cpp,h}`; full analysis in `docs/19-tiktok-dy229-whitebox.md`.
 
 ### `dy_548` — `/ri/report` risk collector (largest live module)
 `entry`→`f15` (11,011 insns), pool915 (912 field tags), 5 imports, 113,907 B. Gathers device/risk signals
@@ -120,8 +123,10 @@ A plaintext config the anti-cheat consumes: a **jailbreak path list**
 `tools/navi/` (static) + the interpreter `navi_vm.py` (register machine + flat memory + globals +
 data section + modeled libc `calloc/malloc/free/memcpy/memset/rand/srand/time/clock`, deterministic
 seedable rand). ABI verified on the live signer: `entry(i64)` takes a pointer to a ctx struct in
-`r0`, returns a pointer to a 16-byte result; params = low registers `r0..`. The signer ctx is a
-ptr/len descriptor table feeding SHA-256.
+`r0` and returns a pointer to a 16-byte `{status,len,blob_ptr}` **descriptor** — the real signature is
+the variable-length **blob** at `blob_ptr` (~120 B). The ctx feeds a **TLV-framed** SHA-256 input and the
+signer runs **SHA-256 ×2 → RC4 (key = `SHA256(header)[2:18]`) → XOR-whitening** (not a bare SHA-256
+truncation to 16 bytes). Full confirmed recipe: `docs/17` + `docs/20`.
 
 ## Tooling (`tools/navi/`)
 

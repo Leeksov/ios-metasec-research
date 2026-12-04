@@ -166,12 +166,18 @@ through SHA-256.
 | imports (4) | `env.malloc, env.calloc, wasi…__wasi_proc_exit, env.memcpy` |
 | bodies | 15 · constant pool **208** · data blob 536 B |
 | exports | `entry` (wasm 7 = body 3, `(i64,i64,i64,i64)→i64`, 86 instrs — a trampoline) → **body 4 (wasm 8), 8798 instrs** = the real transform |
-| table | **120 distinct 32-bit constants** in the pool (`0x594f6f57, 0xe17f3d8b, 0x41af3ce8, 0x70cf39d6, …`) + the 536-byte data blob = the proprietary S-box/table; **no standard crypto signature** (not AES/SHA/MD5/SM3 — none of their init/round constants appear) |
+| table | **120 distinct 32-bit constants** in the pool (`0x594f6f57, 0xe17f3d8b, …`) — ⚠ these are **ARX round constants**, not an S-box; the 536-byte data blob is **all-zeros** (BSS scratch). No AES/SHA/MD5/SM3 structure. |
 
-Matches README: a proprietary whitebox/obfuscation step (204-ish-entry 32-bit table) that feeds the
-request pipeline. `entry`'s `(i64×4)→i64` shape = `(in_ptr, in_len, out_ptr, out_len)`-style transform.
+⚠ **Corrected by [`docs/19`](19-tiktok-dy229-whitebox.md).** `dy_229` is **not** a whitebox / S-box / 204-entry table
+— it is a **custom, unkeyed 160-bit ARX content hash** (SHA-1/RIPEMD-160 class, custom IV + ~102 round
+constants), byte-exact reimplemented in `tools/signing/dy_229.{cpp,h}`. The "S-box/204-table" wording here
+is the early (wrong) guess; see docs/19 for the real transform.
 
-## 5. `dy_548` — `/ri/report` risk-report builder (decode result)
+## 5. `dy_548` — digest helper (⚠ NOT the `/ri/report` builder — decode result)
+
+> ⚠ **Corrected by [`docs/18`](18-tiktok-dy548-riskreport.md).** Executing `dy_548` showed it is a
+> **digest helper** (dy_229 family), not a protobuf builder — the `/ri/report` body is assembled in
+> **native** mssdk code. The "risk-report builder" label below is the early guess.
 
 | property | value |
 |---|---|
@@ -196,14 +202,14 @@ of the detection→report path. (Identity cross-checked against the `.t` descrip
 
 **Still required for a 1:1 signature — two separable gaps:**
 
-1. **Exact byte-concatenation order into SHA-256 (static, NO device needed).** The ctx pointers are
-   spilled through the stack frame before the `memcpy` concatenation, so pinning the precise
-   interleave of (buffer_i, nonce, salt) needs a **frame-memory model** — i.e. actually executing the
-   body. The repo's docs reference an interpreter **`navi_vm.py`**, but **that file is not present in
-   `tools/navi/`** (only `ccf.py`, `navi_dis.py`, `navi_abi*.py`, `navi_hostabi.py`, `gsdk_strings.py`).
-   Closing this gap means **building `navi_vm.py`** (register machine + flat memory + modeled
-   `calloc/free/rand/srand/time/clock/memcpy/memset`, seedable rand) and instrumenting its ctx reads;
-   no capture is involved.
+> ⚠ **Updated — item 1 is now CLOSED.** `navi_vm.py` now exists (`tools/navi/navi_vm.py`, docs/20) and
+> running the module **confirmed** the real recipe: the SHA-256 input is **TLV-framed** (not a flat
+> concat), and the signer does **SHA-256 ×2 → RC4 (key = `SHA256(header)[2:18]`) → XOR-whitening → a
+> 120-byte blob** (the returned "16 bytes" is a `{status,len,blob_ptr}` descriptor, not the signature).
+> Signer + `dy_229` are byte-exact reimplemented in `tools/signing/`. See docs/17 + docs/20.
+
+1. ~~Exact byte-concatenation order into SHA-256~~ — **CLOSED** (static, no device): recovered by
+   executing `navi_vm.py` on the module.
 2. **Slot→value binding + per-request nonce (needs ONE live capture).**
    - **Values**: the native→ctx-slot binding (which request field lands at which offset, and any
      per-slot transform) lives behind the Rust `+0x68` vtable feed documented in `docs/14` §2 and is
@@ -216,8 +222,8 @@ of the detection→report path. (Identity cross-checked against the `.t` descrip
 
 **One capture closes it:** hook the `*(svc+0x28)->vtable[+0x68]` feed (log name→value) **and** dump
 `r0` at the Navi `entry` for one signed request (per `docs/14` §6). With that binding + a built
-`navi_vm.py`, the signer reproduces fully offline; validate by re-signing the captured request and
-byte-comparing the 16-byte result.
+`navi_vm.py` (now present), the signer reproduces fully offline; validate by re-signing the captured
+request and byte-comparing the **120-byte output blob**.
 
 ## 7. Verification commands (all run clean, repo tools unmodified)
 

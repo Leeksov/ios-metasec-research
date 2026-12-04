@@ -72,7 +72,7 @@ on-device dump `data/decoded-strings/capcut_runtime_strings.txt`)
   CapCut runtime dump). It is pulled over the same runtime-built mssdk hosts, signed through TTNet
   (`needCommonParams:1`, per docs/05), and the response is decoded by the **same mssdk cache cipher
   machinery** (name-keyed stream cipher, not XXTEA — see §3). This is the task/config channel, not an executable-module channel.
-- **No Navi VM, so no VM-bytecode modules** (see §3 verdict below).
+- **No Navi VM *visible statically*** (the engine is LCG-obfuscated → no literals). ⚠ **§5 (on-device) proves the VM IS present and running — modules ARE delivered as Navi bytecode.** This §2/§3 static view is incomplete; §5 is authoritative.
 - **No native dynamic-code loader tied to metasec**: searches for a metasec-driven `dlopen`/`NSBundle`
   code-load / `mmap_exec` / `loadModule` / `bytecode` / `task_bin` / `vmcode` / `pns_task` loader all
   come back negative or app-only. The `dlopen`/`NSBundle`/`loadModule`/`bytecode` hits that exist belong
@@ -89,7 +89,11 @@ App-side task engines seen in the image are **distinct from metasec** and must n
 
 ---
 
-## 3. Is there a Navi VM? — NO (CONFIRMED)
+## 3. Is there a Navi VM? — not visible statically (⚠ but present at runtime, see §5)
+
+> ⚠ **Corrected by §5.** The static searches below are all negative because the engine is
+> **LCG-obfuscated** (no symbols/magic as literals). The on-device dump in §5 proves the Navi VM
+> **is** present and executes three modules. Read "negative" below as "no static literals", not "absent".
 
 Exhaustively negative:
 - Engine symbols: `byteVMMain`, `byteVM`, `ByteVM`, `NaviVM` → **0 matches**.
@@ -100,8 +104,9 @@ Exhaustively negative:
   (Swift ViewModels, Live chain, ByteDT, Heimdallr, embedded Python VM, Rust regex engine). These are the
   `TTKNavi*` decoys the task warned about — **not** the VM.
 
-Conclusion: this TikTok build ships metasec **without** the Navi byte-VM. The integrity/control-plane work
-is done by the static-linked Rust mssdk core directly.
+Conclusion (static only): this image exposes **no Navi literals** — the engine is LCG-obfuscated. ⚠ §5's
+on-device dump proves the Navi VM **is** present and runs 3 modules, so "no VM" is a static-visibility
+artifact, not reality. The control-plane work is hosted by the static-linked Rust mssdk core (which embeds the VM).
 
 ---
 
@@ -142,7 +147,7 @@ those specific bytes rather than a crypto or format gap.
 - `sub_1D4840AC` = mssdk settings parser; `sub_1D48F75C` = `mssdk_config` request-interception policy
   (keys enumerated above).
 - metasec header surface (`x-metasec-*`, `metaSecLicense`) and its TTNet/TSPK interceptor call sites.
-- **No Navi VM** (symbols + container magic + two-stage all negative).
+- **No Navi VM *literals*** statically (symbols/magic/two-stage negative) — ⚠ the VM is nonetheless present and running at runtime (§5); the engine is LCG-obfuscated.
 - **No metasec native/bytecode module loader.**
 - Cache/control-plane strings are runtime-built; cipher constants are not stored as data.
 

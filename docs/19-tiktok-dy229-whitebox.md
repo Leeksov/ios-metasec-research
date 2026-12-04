@@ -27,9 +27,13 @@
   `malloc/calloc/memcpy/__wasi_proc_exit`). The wiring is in the native mssdk host. `dy_229`'s I/O
   shape — *a content-digest producer that reduces request buffers to a fixed-size tag* — matches a
   **pre-sign whitening / body-digest** step whose output lands in one of `oec_dyn_sign`'s ctx string
-  buffers (docs/14 §4; most plausibly the "body stub" at `+0x10`, which docs/14 guessed as
-  `md5Hex(body)` — the real content digest is this ARX-160, not MD5). The exact slot binding needs the
-  native host (one capture), same gap as docs/15 §6.
+  buffers. ⚠ **Conflict to resolve with docs/14:** docs/14's native read pins ctx `+0x10` as
+  `md5Hex(body)` (32 hex chars) and separately flags a **20-byte digest-class** field (TLV tag
+  `01 07 f0`) at **`+0x70`**. Since this ARX-160 tag is **20 bytes**, `+0x70` is the size-consistent
+  landing slot — **not** `+0x10`. So either the body digest is this ARX-160 at `+0x70`, or docs/14's
+  `+0x10`=MD5 is the real body stub and dy_229 feeds something else. **OPEN** — one live `entry` ctx
+  dump settles the slot (same gap as docs/15 §6). (Earlier text in this doc that says "+0x10" is
+  superseded by this note.)
 
 ## 1. Decode + module structure (CONFIRMED)
 
