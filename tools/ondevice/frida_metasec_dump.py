@@ -8,7 +8,7 @@ keep it out of git.
 
 Usage: METASEC_BIN unused here.
   python3 frida_metasec_dump.py <device_host:port> <bundle_id> <out_file>
-e.g. python3 frida_metasec_dump.py 192.168.1.148:27042 com.lemon.lvoverseas out.txt
+e.g. python3 frida_metasec_dump.py 127.0.0.1:27042 com.lemon.lvoverseas out.txt
 """
 import frida, sys, time
 DEV = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:27042"

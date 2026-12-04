@@ -82,5 +82,10 @@ sequenceDiagram
   end
 ```
 
-Filenames = `<prefix>` + **SHA1(logical_name)**; blobs encrypted with key = MD5(scheme name). See
-[07 — Cache format](07-cache-format.md).
+Filenames = `<prefix>` + **SHA1(logical_name)**; key is derived from the **logical name** — `.msfs_` =
+AES-256-ECB with MD5**hex**(name) (decrypted); `.mss_/.msp_/.msf3_` = a name-keyed **stream cipher**
+(key = raw MD5(name), **XXTEA disproven**, keystream still open). See [07 — Cache format](07-cache-format.md).
+
+> TikTok specifics (live-confirmed hosts/endpoints, the 3 Navi modules `oec_dyn_sign`/`dy_229`/`dy_548`,
+> and what remains open) are in [13 §5](13-tiktok-control-plane.md), [15](15-tiktok-navi-modules.md) and
+> [21 — open items](21-open-items.md).

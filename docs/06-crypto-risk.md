@@ -8,12 +8,18 @@
 - `SettingsEncrypt` wrapper `sub_104F2AF24`, `PBStringEncrypt` wrapper `sub_104F88818`. The cache
   cipher key = MD5(scheme name): the hardcoded obf const in `sub_104F2AF24` decodes (cipher cB) to the
   ASCII **"SettingsEncrypt"**; `.msp` analogously "PBStringEncrypt".
-- Cache cipher (`.mss`/`.msp`/`.msf3`) = **standard XXTEA (Corrected Block TEA), decrypt**, key = raw
-  `MD5(logical_name)` (4 LE words): `sub_104F40818` → `sub_10501B128` → driver `sub_10501B1E4` → real XXTEA
-  at `sub_10501B42C`(new)/`sub_10501B7B4`(update)/`sub_10501B53C`(final, last-word=length authenticator).
-  The vtable `off_10DC8A440`/`sub_105F1F4A8` was a decoy (runtime opaque-predicate delta redirects to 0x10501Bxxx).
-  Validated code `tools/cache/mss_xxtea.py`; algorithm proven by synthetic round-trip through the real reader.
-  Captured sample blobs don't decrypt (real reader returns NULL; they carry extra framing) — see
+- Cache cipher (`.mss`/`.msp`/`.msf3`) = a length-preserving, name-keyed **stream cipher**; exact
+  keystream generator OPEN. **The earlier "standard XXTEA" conclusion is DISPROVEN** — real files are not
+  ÷4 (138/330/328/858/219 B) so cannot be XXTEA output, and the TikTok core contains no XXTEA delta
+  `0x9E3779B9` at all. Key = `MD5(logical_name)` (name-only). Inner plaintext = `[u32 rawlen][zlib]` (same
+  as `.msfs`). New: the cipher is **NONCE-LESS** — the keystream for a name is byte-identical across both
+  apps and across months (`sdi_v2` is 858 B/219 B yet shares one keystream), so keystream = `PRNG(MD5(name))`
+  with no IV. Off-device cryptanalysis (1000+ combos: XXTEA, RC4, SM4, ChaCha20/Salsa20, AES-128/256 in all
+  additive modes with every reasonable name→key/IV, LCG/xorshift, MD5/SHA chains & CTR) is **exhaustively
+  negative** vs a 96-bit known-plaintext oracle; no custom/SM4 S-box exists (only stock AES ×3). Minimal
+  remaining unknown = the `PRNG(16-byte key)→keystream` expansion, blocked statically (runtime-built names/
+  path, 11 zlib + 3 AES copies) → dynamic capture needed. Oracle + generator verifier + decrypt scaffold:
+  `tools/cache/mss_stream.py` (replaces `mss_xxtea.py`, retained only as the disproven artifact). See
   [07 — cache format](07-cache-format.md).
 - Self-contained AES: block `sub_10584B470`/`sub_10584B6BC`, S-box `0x10a8fee58`; one-shot `sub_10584BC90`.
   Second AES (TTNet/Gorgon) `sub_104B0AC8C`, S-box `0x10a88d958`.

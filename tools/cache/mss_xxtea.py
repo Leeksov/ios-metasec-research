@@ -1,6 +1,23 @@
 #!/usr/bin/env python3
 """
-metasec .mss_ / .msp_ / .msf3_ cache cipher — VALIDATED reimplementation.
+metasec .mss_ / .msp_ / .msf3_ cache cipher — XXTEA model: **DISPROVEN for on-disk files.**
+
+!!! DO NOT USE decrypt() ON REAL CACHE FILES — it returns None on every one. !!!
+
+This module is retained only as a record of the earlier XXTEA reader-emulation
+artifact. XXTEA is NOT the on-disk cipher:
+  * XXTEA ciphertext length is always a multiple of 4 (this very scheme encodes
+    `file = xxtea(plaintext ‖ pad ‖ u32_le(L))`), but the real dumped files are
+    138 / 330 / 328 / 858 / 219 bytes — not ÷4. An XXTEA writer could not have
+    produced them.
+  * The TikTok core MusicallyCore (a1577261aa50) contains no XXTEA delta
+    0x9E3779B9 anywhere (0 byte-scan hits).
+The real on-disk cipher is a length-preserving, name-keyed STREAM cipher
+(key = MD5(logical_name), inner plaintext = [u32 rawlen][zlib]); its exact
+keystream generator is still open. See docs/07-cache-format.md and
+samples/runtime_dumps/mss_cipher_progress.md.
+
+--- original (incorrect) description below, kept for reference ---
 
 Reverse-engineered from DreaminaOversea (ByteDance mssdk/metasec, IDB ea54f4589cb3)
 by disassembly + Unicorn emulation of the real reader. The cipher is standard

@@ -1,34 +1,37 @@
-# `.mss_` / `.msp_` / `.msf3_` cipher — SOLVED: **XXTEA** (not a stream cipher)
+# `.mss_` / `.msp_` / `.msf3_` cipher — status: ◑ OPEN. Prior "XXTEA" is **DISPROVEN**
 
-Superseded framing: this file previously described a "custom additive stream cipher + keystream monolith
-`sub_105F1F4A8`". That was WRONG. The real cipher is **standard XXTEA**, fully reversed and validated.
-Use **`tools/cache/mss_xxtea.py`** (decrypt/encrypt, self-test round-trips). Verified by disassembly +
-Unicorn emulation of the real reader on DreaminaOversea (`ea54f4589cb3`).
+## Verdict
+The on-disk `.mss_`/`.msp_`/`.msf3_` blobs are **not XXTEA**. The XXTEA model (see
+`tools/cache/mss_xxtea.py`, "proven" by Unicorn-emulating a Dreamina reader) describes a
+reader-emulation artifact, not the real files:
 
-## What it is
-```python
-# key = raw MD5(logical_name), 16 bytes = 4 little-endian words
-# decrypt = XXTEA-decrypt(whole_file_as_LE_words, key); then last word = plaintext length (authenticator)
-from tools.cache.mss_xxtea import decrypt, encrypt
-decrypt(blob, "mssdk_setting")   # -> plaintext bytes, or None if the length-word check fails
-```
-- Standard XXTEA: `DELTA=0x9E3779B9`, `rounds = 6 + 52//nwords`, `v[p] -= MX` (decrypt).
-- The binary obfuscates the sum schedule: `sum_init=(52//n)*DELTA+0xB54CDA56` (==rounds·DELTA), and
-  `sum -= DELTA` as `sum=(sum^0x61C88646)+(0xC3910C8C&(sum<<1))+1`. Reimpl is byte-exact vs. the worker.
+- **XXTEA ciphertext is always a multiple of 4 bytes.** Real dumped files are not: `.mss_`(mssdk_setting)
+  = 138 B, `.msp_`(def) = 330 B (TikTok) / 328 B (Dreamina), `.msp_`(sdi_v2) = 858 B / 219 B. A real XXTEA
+  writer could not have produced them. `mss_xxtea.decrypt()` returns `None` on all of them.
+- The TikTok core `MusicallyCore` (`a1577261aa50`) contains **no** XXTEA delta `0x9E3779B9` (0 byte-scan hits).
+- The Dreamina "monolith `sub_105F1F4A8`" earlier dismissed as a decoy is the **real** cipher class; the
+  `0x10501Bxxx` XXTEA was a mis-followed control-flow-flattening path.
 
-## Real functions (the obf vtable `off_10DC8A440` decoys into these at runtime)
-- new   `sub_10501B42C` — pack bytes into ceil(len/4) zero-padded LE words.
-- update `sub_10501B798`→`sub_10501B7B4` — XXTEA decrypt the word array.
-- final `sub_10501B53C` — last decrypted word = plaintext length L (valid iff 4n-7≤L≤4n-4); copy L bytes, else NULL.
-- `sub_10501B918` = control-flow-flattening junk (adds X0 to LR to skip the following `SUB SP` bytes).
+## What the format actually is (characterised off-device, TikTok + Dreamina)
+- **Length-preserving, deterministic, byte-granular stream cipher.** `len(ciphertext) == len(plaintext)`,
+  arbitrary (not block-aligned). Identical plaintext → identical ciphertext at the same offset ⇒ keystream
+  XOR/add, not a block mode.
+- **Whole file is ciphertext from offset 0; no header.** `.mss_`(mssdk_setting) is byte-identical across
+  both apps (138 B) ⇒ no timestamp/length header and **no device/app/install secret** in the key.
+- **Key = `MD5(logical_name)`, name-only.** raw-16 vs hex-32 still to confirm dynamically.
+- **Inner plaintext = `[u32 rawlen_LE][zlib]`** (same inner layout as `.msfs_`; miniz inflate is linked in
+  the core). Cross-app invariants confirm it, e.g. `sdi_v2`: ct[0:2] vary (rawlen low), ct[2:4] = `rawlen`
+  high `00 00`, ct[4:6] = zlib `78 9c`, ct[6:] vary. (The `7a 64` some notes called a "marker at offset 2"
+  is just keystream over the zeroed rawlen-high bytes — `def` has `d8 2f` there, so it is not a magic.)
 
-## Key schedule
-Reader `sub_104FD8B50` → `key = sub_104F3CF7C(logical_name, 0)` = raw MD5(name), no salt/global.
-Logical names (SHA1 → filename confirmed): `mssdk_setting`(.mss), `sdi_v2`/`def`(.msp), `mssdk`(.msf3).
-The public API `sub_104F2AF24` ("SettingsEncrypt", MD5 3c6af4b9…) is a separate HEX-string entry, not the cache path.
+## Ruled out offline (as the keystream generator), via a 48-bit known-plaintext oracle on `78 9c`
+XXTEA, RC4, repeating-XOR, MD5/SHA hash-chains, MD5-CTR `md5(name‖i)` (all endians / orders),
+LCGs (glibc/MSVC/NR/Knuth, incl. seed `0xDEADBEEF`), and **AES-CTR/CFB/OFB** keyed by
+`MD5raw / MD5hex / SHA1 / SHA256(name)` with IV ∈ {0, MD5, MD5hex16, SHA1, name}. None match. The AES
+S-box is present (×3) so AES is this binary's symmetric primitive, but the cache does not use a stock AES
+stream mode with a stock name→key/IV derivation.
 
-## Samples caveat
-`mss_xxtea.decrypt()` returns None on the captured sample blobs — the REAL SDK reader also returns NULL on
-them (emulated end-to-end). dr_mss=138 B / dr_msp=223 B aren't multiples of 4, so they are not raw XXTEA ct;
-they carry extra framing of unknown provenance. The algorithm is proven correct via synthetic round-trip
-through the real reader. See `samples/runtime_dumps/mss_cipher_progress.md`.
+## Next step — dynamic (static is blocked: runtime-built names/path, shared MD5, 607 MB Rust, no emulation)
+See `samples/runtime_dumps/mss_cipher_progress.md` for the exact Frida hook: capture `(name → key)` at the
+MD5 update, then `MemoryAccessMonitor` the key buffer so the first reader of the key bytes is the stream
+cipher; dump its I/O to read the keystream expansion directly.

@@ -11,13 +11,13 @@ Why this works where naive scans fail:
   * setTimeout + send (no rpc-after-resume race / "script destroyed").
 
 Usage:
-  FRIDA_DEV=192.168.1.148:27042 python3 frida_metasec_dump.py com.lemon.lvoverseas out.txt
+  FRIDA_DEV=127.0.0.1:27042 python3 frida_metasec_dump.py com.lemon.lvoverseas out.txt
 Then REDACT device identifiers (iid/did/lc_id/logID/0x addrs) before committing —
 the raw output contains per-install PII and live request URLs.
 """
 import frida, sys, os, time
 
-DEV = os.environ.get("FRIDA_DEV", "192.168.1.148:27042")
+DEV = os.environ.get("FRIDA_DEV", "127.0.0.1:27042")
 IDENT = sys.argv[1] if len(sys.argv) > 1 else "com.lemon.lvoverseas"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "metasec_runtime_strings.txt"
 NEEDLES = [".iphonems","msmodel_captcha","msmodel_data","/ri/report","/ms/dyn/check",
