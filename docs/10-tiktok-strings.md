@@ -1,6 +1,6 @@
 # TikTok (MusicallyCore) — metasec string obfuscation + inventory
 
-Binary: TikTok full Mach-O `MusicallyCore` (hash `a1577261aa50`), iOS arm64, Rust core
+Binary: TikTok full Mach-O `MusicallyCore` **v47.9.0** (hash `a1577261aa50`), iOS arm64, Rust core
 (`__rust` conv), 607 MB `__text`, statically-linked ByteDance metasec/mssdk. Static-only
 analysis (binary >64 MiB, no emulation). Read-only, never patched.
 

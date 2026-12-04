@@ -1,5 +1,9 @@
 # `oec_dyn_sign` (tts_1) — full module logic + C++ reimplementation
 
+> **Source:** TikTok on-device Navi module `oec_dyn_sign` (dumped from TikTok v47.9.0, metasec
+> `sdk_ver v05.03.03-alpha.1-ov-iOS`); native refs are from `MusicallyCore` (IDA DB `a1577261aa50`).
+> See [docs index · source binaries](README.md).
+
 > Scope: fully reverse the **logic** of TikTok's metasec Navi request-signer module
 > `oec_dyn_sign` and reimplement the whole module in self-contained C++ (`ctx -> signature`).
 > Pure offline work: the Navi disassembler (`tools/navi`), the staged plaintext

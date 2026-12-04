@@ -3,7 +3,7 @@
 metasec hides its constant strings differently in each build. **The scheme is per-build
 (compiler-codegen-specific), not one algorithm.** Three builds reversed:
 
-| | **Dreamina** `ea54f4589cb3` | **Hypic** `547da731befa` | **CapCut** `25379402046a` |
+| | **Dreamina** v2.2.1 `ea54f4589cb3` | **Hypic** v10.3.0 `547da731befa` | **CapCut** v20.4.0 `25379402046a` |
 |---|---|---|---|
 | Idea | XOR ciphertext in `__const` → `__bss` | per-string one-time-pad in `__const` | **nothing stored** — strings built from instruction immediates |
 | Key | fixed immediate `0xDEADBEEF` | per-string random key buffer | n/a (no cipher) |

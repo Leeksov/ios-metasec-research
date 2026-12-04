@@ -1,6 +1,6 @@
 # TikTok (MusicallyCore) — fingerprint / device-risk collection
 
-DB `MusicallyCore` (hash `a1577261aa50`). 607 MB `__text`, Rust core (`__rust` conv) + ObjC.
+DB `MusicallyCore` (TikTok **v47.9.0**, hash `a1577261aa50`). 607 MB `__text`, Rust core (`__rust` conv) + ObjC.
 Pure static (>64 MiB → no emulation, no concrete runs). Read-only.
 
 This build differs from the apps in `04-sensor-fingerprint.md`: the plaintext logical names

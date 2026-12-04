@@ -1,5 +1,8 @@
 # Jailbreak detection & anti-debug
 
+> **Source binary:** Dreamina (`DreaminaOversea`, v2.2.1; IDA DB `ea54f4589cb3`, image base `0x104000000`).
+> All `sub_…` addresses below are from this build. See [docs index · source binaries](README.md).
+
 Verdicts are OR-combined and funnel through one sink `sub_104FA7394` (flag byte hidden via a
 heap-pointer trick) → categorizer `sub_104F63088` (`risk_inspect`/`safetyNet`) → report builder
 `sub_104FEF2C8` (keys `env_root`/`env_hook`) → `DoReportRiskInfo`. Init: `InitMSRiskDetectModule`

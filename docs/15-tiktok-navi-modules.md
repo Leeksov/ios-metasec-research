@@ -1,5 +1,8 @@
 # TikTok on-device Navi modules — envelope, decode, and the `oec_dyn_sign` signature input
 
+> **Source:** TikTok **v47.9.0** on-device Navi modules (metasec `sdk_ver v05.03.03-alpha.1-ov-iOS`);
+> native refs from `MusicallyCore` IDA DB `a1577261aa50`. See [docs index · source binaries](README.md).
+
 > Scope: decode + structurally disassemble the three Navi bytecode modules TikTok caches on
 > device — the request signer `oec_dyn_sign` (tts/1) and the two mssdk `.dy` tasks `dy_229`
 > and `dy_548` — directly from the staged `.m` payloads. Pure offline file/Python work; no IDA,

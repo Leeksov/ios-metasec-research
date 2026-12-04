@@ -6,6 +6,12 @@ signer (`oec_dyn_sign`), risk collectors (`/ri/report`), and the MLBB anti-cheat
 bytecode, not native code. The engine is compiled into every app in the family (identical
 `[NaviError] Resolve function %s.%s failed`); programs arrive at runtime.
 
+> **Source binaries (addresses are build-specific).** The engine addresses below (parser/loader
+> `0x109…`, host bridge `0x10E…`, etc.) are from **Dreamina** (`DreaminaOversea` v2.2.1, IDA DB
+> `ea54f4589cb3`, base `0x104000000`). The program/module corpus is cross-app: **TikTok** v47.9.0
+> on-device `oec_dyn_sign`/`dy_229`/`dy_548` (DB `a1577261aa50`), **MLBB** `navi_pbc`/`igf` (reversed
+> 2.1.61 & 2.2.16, `__BD_TEXT`). See [docs index · source binaries](../README.md).
+
 Two delivery channels observed:
 - **mssdk `.dy` tasks** — `Library/.iphonems/mssdk/ov/.dy/tasks/<id>/` (`.t` descriptor + `.m` module). Seen live in TikTok (signer, risk VM).
 - **CCF containers** — MLBB downloads `.ccf` after `/game/v1/send`; `navi_pbc` (anti-cheat) + `igf` (integrity config). Documents/navi_pbc.ccf on device == our fully-devirtualized `navi_pbc_1185`.

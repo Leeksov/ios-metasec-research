@@ -1,5 +1,9 @@
 # TikTok metasec Navi module `dy_229` — the "whitebox" step is a custom 160-bit ARX hash
 
+> **Source:** TikTok on-device Navi module `dy_229` (TikTok v47.9.0, metasec
+> `sdk_ver v05.03.03-alpha.1-ov-iOS`); native refs from `MusicallyCore` (IDA DB `a1577261aa50`).
+> See [docs index · source binaries](README.md).
+
 > Scope: full offline reverse of the mssdk `.dy` task **`dy_229`** directly from its staged Navi
 > bytecode — the transform docs/15 §4 flagged as the proprietary "whitebox" that feeds the request
 > signer. Pure file/Python work (Navi disassembler + staged payload); no IDA, no device. Companion to

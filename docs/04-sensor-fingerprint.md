@@ -1,5 +1,8 @@
 # Device fingerprint & behavioral-captcha sensors
 
+> **Source binary:** Dreamina (`DreaminaOversea`, v2.2.1; IDA DB `ea54f4589cb3`, image base `0x104000000`).
+> All `sub_…` addresses below are from this build. See [docs index · source binaries](README.md).
+
 Two monolithic ObjC collectors (opaque-predicate obfuscated, register-indirect msgSend):
 - `sub_104FEF2C8` — device/app/OS: `sysctlbyname("hw.machine"/"hw.physicalcpu"/"hw.l2cachesize")`,
   UIDevice/UIScreen/NSBundle, NSLocale.

@@ -1,6 +1,6 @@
 # TikTok metasec request-signing pipeline (spec skeleton)
 
-> Binary: `MusicallyCore` (TikTok main iOS Mach-O, hash `a1577261aa50`), statically-linked
+> Binary: `MusicallyCore` (TikTok main iOS Mach-O **v47.9.0**, hash `a1577261aa50`), statically-linked
 > ByteDance **metasec / mssdk** (Rust core, `__rust` calling convention) + TTNet
 > (`TTNetworkManagerChromium`). `__text` = 607 MB → exceeds the 64 MiB snapshot budget, so
 > **all analysis below is static** (emulation/concrete execution unavailable). Read-only recon.

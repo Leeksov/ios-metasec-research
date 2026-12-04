@@ -2,7 +2,7 @@
 
 Static + local-file reversing of the metasec on-disk caches under the TikTok dump
 `.iphonems/` tree, excluding the Navi signer module (`oecsec/.tts/`, owned separately).
-IDA target: `MusicallyCore` (`a1577261aa50`), read-only.
+IDA target: `MusicallyCore` (TikTok **v47.9.0**, `a1577261aa50`), read-only.
 
 Scope covered here:
 - `oecsec/` — the OEC (Overseas Compliance / client-side-signing) area: `.css_*`, `.ooo_*`,

@@ -1,6 +1,6 @@
 # TikTok iOS — metasec control-plane, module delivery & on-disk cache
 
-Target: `MusicallyCore` (ida-assist DB hash `a1577261aa50`), static-linked ByteDance
+Target: `MusicallyCore` (TikTok **v47.9.0**, ida-assist DB hash `a1577261aa50`), static-linked ByteDance
 metasec/mssdk (Rust core + ObjC/TTNet glue). 607 MB `__text`, `__rust` convention, snapshot
 > 64 MiB → **pure static, read-only, no emulation**. Addresses below are from this image.
 

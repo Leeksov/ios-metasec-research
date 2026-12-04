@@ -1,5 +1,9 @@
 # Crypto & risk engine
 
+> **Source binary:** Dreamina (`DreaminaOversea`, v2.2.1; IDA DB `ea54f4589cb3`, base `0x104000000`)
+> for all `sub_…` addresses, **except** the `/ri/report` RSA/tps section, which is Hypic
+> (`547da731befa`, v10.3.0). See [docs index · source binaries](README.md).
+
 > The bytecode VM that risk tasks run on has its own section: **[Navi VM](navi-vm/README.md)**.
 
 ## Crypto

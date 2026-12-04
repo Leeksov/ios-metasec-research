@@ -1,6 +1,6 @@
 # TikTok request-sign CTX builder — the native→Navi input boundary
 
-> Binary: `MusicallyCore` (TikTok iOS, hash `a1577261aa50`), statically-linked ByteDance
+> Binary: `MusicallyCore` (TikTok iOS **v47.9.0**, hash `a1577261aa50`), statically-linked ByteDance
 > metasec/mssdk (Rust core, `__rust`) + TTNet. `__text` = 607 MB → **static only, read-only,
 > no emulation**. This file pins the exact native boundary that feeds the downloaded Navi signer
 > `oec_dyn_sign` (see `docs/17-oec-dyn-sign-logic.md`, `docs/20-navi-vm-interpreter.md`),

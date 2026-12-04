@@ -1,6 +1,6 @@
 # TikTok (MusicallyCore) — detection logic
 
-Target: statically-linked `MusicallyCore` (DB `a1577261aa50`), 607 MB `__text`, Rust core + ObjC + Swift,
+Target: statically-linked `MusicallyCore` (TikTok **v47.9.0**, DB `a1577261aa50`), 607 MB `__text`, Rust core + ObjC + Swift,
 `__rust` calling convention. Image > 64 MiB → emulation unavailable, pure static. Read-only.
 
 ## TL;DR — what this binary actually exposes

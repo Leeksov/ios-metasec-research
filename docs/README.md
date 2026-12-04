@@ -1,5 +1,24 @@
 # Documentation index
 
+## Source binaries & versions (address provenance)
+
+Addresses are **build-specific**. Every doc that cites `sub_…` / `0x…` names its **source binary**;
+resolve it here. The **IDA DB hash is the authoritative build id**; the version column is the current
+device install.
+
+| IDA binary | App | Version | IDA DB hash | Image base | Address fingerprint | Used in |
+|---|---|---|---|---|---|---|
+| `MusicallyCore` | **TikTok** | 47.9.0 ¹ | `a1577261aa50` | `0x100000000` | `sub_1C/1D/1E…`; data `0x26–0x2B…` | docs 09–20 |
+| `DreaminaOversea` | **Dreamina** | 2.2.1 | `ea54f4589cb3` | `0x104000000` | `sub_104/105/109/10A/10D/10E…` | docs 01, 03–07; navi-vm engine |
+| Hypic main | **Hypic / Pippit** | 10.3.0 | `547da731befa` | — | `sub_105C…/106…` | docs 02; 06 (`/ri/report` RSA key) |
+| CapCut main | **CapCut** | 20.4.0 | `25379402046a` | — | — | docs 02; runtime strings in 05/13 |
+| `UnityFramework` | **MLBB** | reversed 2.1.61 & 2.2.16 · device 2.2.23.1235.1 | (native) | `__BD_TEXT 0x2124000` | `sub_2DA…`; `0x212…`; CRC `0x0d4326d9` | docs 08; navi-vm `navi_pbc`/`igf` |
+
+¹ TikTok: the live `/ms/dyn/task` request carried `app_ver=48.0.0 / version_code=480032` (as sent by the
+app; device marketing version 47.9.0). metasec SDK `sdk_ver=v05.03.03-alpha.1-ov-iOS` (`sdk_ver_code=84083489`).
+
+---
+
 Read in order:
 
 0. [00 — Status](00-status.md) — cracked vs open, at a glance

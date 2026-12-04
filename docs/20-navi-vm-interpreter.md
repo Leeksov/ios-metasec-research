@@ -1,5 +1,8 @@
 # `navi_vm.py` — a working interpreter for the Navi bytecode VM
 
+> **Source:** validated on TikTok on-device Navi modules `oec_dyn_sign`/`dy_229`/`dy_548`
+> (TikTok v47.9.0, metasec `sdk_ver v05.03.03-alpha.1-ov-iOS`). See [docs index · source binaries](README.md).
+
 > Scope: build the missing dynamic piece of the Navi toolchain — an interpreter that
 > **executes** `voice_plugin.plugin` bytecode — and use it to close the statically-inferred
 > parts of the TikTok signer `oec_dyn_sign`. Pure offline: the existing disassembler

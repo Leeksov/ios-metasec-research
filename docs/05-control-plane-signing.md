@@ -1,5 +1,9 @@
 # Control-plane, network & request signing
 
+> **Source binary:** `sub_…` addresses are Dreamina (`ea54f4589cb3`, base `0x104000000`); runtime
+> endpoint/host strings were cross-checked on CapCut (v20.4.0) and TikTok (v47.9.0) live dumps.
+> See [docs index · source binaries](README.md).
+
 ## Endpoints
 - Hosts: `i.isnssdk.com` (region 0) / `mon.byteoversea.com` (overseas, region 1); selector `sub_104F63A74`.
 - URL template `https://%s%s.%s` with region infix `va`/`sg` — builder `sub_104FEBCA4`.

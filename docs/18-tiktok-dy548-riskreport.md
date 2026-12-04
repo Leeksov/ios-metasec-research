@@ -1,5 +1,9 @@
 # TikTok metasec Navi module `dy_548` — executed in the Navi interpreter
 
+> **Source:** TikTok on-device Navi module `dy_548` (TikTok v47.9.0, metasec
+> `sdk_ver v05.03.03-alpha.1-ov-iOS`); native refs from `MusicallyCore` (IDA DB `a1577261aa50`).
+> See [docs index · source binaries](README.md).
+
 > Scope: full offline reverse of the mssdk `.dy` task **`dy_548`** directly from its staged bytecode,
 > now **executed end-to-end in the Navi interpreter** (`navi_vm.py`) rather than only statically
 > inferred. Pure offline: interpreter + staged plaintext payload, no IDA, no device. Companion to
