@@ -1,6 +1,6 @@
 # TikTok metasec Navi module `dy_548` — executed in the Navi interpreter
 
-> **Source:** TikTok on-device Navi module `dy_548` (TikTok v47.9.0, metasec
+> **Source:** TikTok on-device Navi module `dy_548` (on-device TikTok **v48.0.0** (version_code 480032; IDA `MusicallyCore` binary = older v47.9.0), metasec
 > `sdk_ver v05.03.03-alpha.1-ov-iOS`); native refs from `MusicallyCore` (IDA DB `a1577261aa50`).
 > See [docs index · source binaries](README.md).
 

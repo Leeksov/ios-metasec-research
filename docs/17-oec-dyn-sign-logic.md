@@ -1,6 +1,6 @@
 # `oec_dyn_sign` (tts_1) — full module logic + C++ reimplementation
 
-> **Source:** TikTok on-device Navi module `oec_dyn_sign` (dumped from TikTok v47.9.0, metasec
+> **Source:** TikTok on-device Navi module `oec_dyn_sign` (dumped from the running TikTok **v48.0.0** (version_code 480032; the IDA `MusicallyCore` binary is the older v47.9.0), metasec
 > `sdk_ver v05.03.03-alpha.1-ov-iOS`); native refs are from `MusicallyCore` (IDA DB `a1577261aa50`).
 > See [docs index · source binaries](README.md).
 

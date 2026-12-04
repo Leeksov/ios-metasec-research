@@ -1,6 +1,7 @@
 # Open items — what is NOT yet done / not yet known
 
-Snapshot as of the TikTok (`MusicallyCore`, iOS 17.2 / TikTok 48.0.0) pass. This is the
+Snapshot as of the TikTok pass — IDA `MusicallyCore` **v47.9.0** (static addresses) + on-device
+runtime **v48.0.0** (`version_code 480032`; live tap + dumped Navi modules), iOS 17.2. This is the
 single source of truth for remaining work; each item says exactly what would close it.
 
 ## Done (for context)

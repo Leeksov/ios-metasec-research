@@ -8,14 +8,17 @@ device install.
 
 | IDA binary | App | Version | IDA DB hash | Image base | Address fingerprint | Used in |
 |---|---|---|---|---|---|---|
-| `MusicallyCore` | **TikTok** | 47.9.0 ¹ | `a1577261aa50` | `0x100000000` | `sub_1C/1D/1E…`; data `0x26–0x2B…` | docs 09–20 |
+| `MusicallyCore` (IDA, static) | **TikTok** | **47.9.0** ¹ | `a1577261aa50` | `0x100000000` | `sub_1C/1D/1E…`; data `0x26–0x2B…` | docs 09–16 static refs |
+| on-device runtime (live tap + Navi modules) | **TikTok** | **48.0.0** ¹ (`version_code=480032`) | — (runtime) | — | dumped modules + `/ms/dyn/task` capture | docs 13 §5, 15, 17–20 |
 | `DreaminaOversea` | **Dreamina** | 2.2.1 | `ea54f4589cb3` | `0x104000000` | `sub_104/105/109/10A/10D/10E…` | docs 01, 03–07; navi-vm engine |
 | Hypic main | **Hypic / Pippit** | 10.3.0 | `547da731befa` | — | `sub_105C…/106…` | docs 02; 06 (`/ri/report` RSA key) |
 | CapCut main | **CapCut** | 20.4.0 | `25379402046a` | — | — | docs 02; runtime strings in 05/13 |
 | `UnityFramework` | **MLBB** | reversed 2.1.61 & 2.2.16 · device 2.2.23.1235.1 | (native) | `__BD_TEXT 0x2124000` | `sub_2DA…`; `0x212…`; CRC `0x0d4326d9` | docs 08; navi-vm `navi_pbc`/`igf` |
 
-¹ TikTok: the live `/ms/dyn/task` request carried `app_ver=48.0.0 / version_code=480032` (as sent by the
-app; device marketing version 47.9.0). metasec SDK `sdk_ver=v05.03.03-alpha.1-ov-iOS` (`sdk_ver_code=84083489`).
+¹ **Two TikTok versions are in play.** The **IDA-analyzed `MusicallyCore` binary is v47.9.0** (older —
+the source of every static `sub_…`/`0x…` address in docs 09–16). The **running device app is v48.0.0**
+(`version_code=480032` — the source of the live `/ms/dyn/task` capture in docs 13 §5 and the on-device
+Navi modules decoded in docs 15/17–20). metasec SDK `sdk_ver=v05.03.03-alpha.1-ov-iOS` (`sdk_ver_code=84083489`).
 
 ---
 
